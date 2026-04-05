@@ -7,6 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 @AGENTS.md
 @docs/ui.md
 @docs/data-fetching.md
+@docs/data-mutations.md
+@docs/auth.md
 
 ## Commands
 

@@ -2,6 +2,14 @@ import { db } from "@/db";
 import { workouts, workoutExercises, exercises } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 
+export async function createWorkout(name: string | undefined, startedAt: Date, userId: string) {
+  const result = await db
+    .insert(workouts)
+    .values({ name: name || null, startedAt, userId })
+    .returning({ id: workouts.id });
+  return result[0];
+}
+
 export async function getWorkoutsForUser(userId: string) {
   const rows = await db
     .select({
