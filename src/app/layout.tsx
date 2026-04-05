@@ -30,7 +30,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
-          <header className="flex justify-end gap-2 px-6 py-3">
+          <header className="flex justify-between items-center gap-2 px-6 py-3">
+            <span className="font-semibold text-sm">Lifting Diary</span>
             <Show when="signed-out">
               <SignInButton mode="modal">
                 <button className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Sign In</button>
