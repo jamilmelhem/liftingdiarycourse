@@ -2,7 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **IMPORTANT**: Before writing any code, always read the relevant documentation file(s) in the `/docs` directory. These files define standards and conventions that must be followed. Do not assume defaults — consult `/docs` first.
+
 @AGENTS.md
+@docs/ui.md
 
 ## Commands
 
