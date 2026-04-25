@@ -10,6 +10,27 @@ export async function createWorkout(name: string | undefined, startedAt: Date, u
   return result[0];
 }
 
+export async function getWorkout(workoutId: number, userId: string) {
+  const result = await db
+    .select()
+    .from(workouts)
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+    .limit(1);
+  return result[0] ?? null;
+}
+
+export async function updateWorkout(
+  workoutId: number,
+  userId: string,
+  name: string | null,
+  startedAt: Date
+) {
+  return db
+    .update(workouts)
+    .set({ name, startedAt })
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)));
+}
+
 export async function getWorkoutsForUser(userId: string) {
   const rows = await db
     .select({
